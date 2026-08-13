@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="t6">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>校值 · 大学生活性价比测评</title>
+<meta name="description" content="校值 · 大学生活性价比测评。住宿、地段、校园、专业前景、实习、花销与主观感受七组维度评分，境外按购买力平价折算人民币，输出可导出的详细报告。">
+<link rel="stylesheet" href="assets/styles.css?v=20">
+<link rel="stylesheet" href="assets/themes.css?v=20">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎓</text></svg>">
+</head>
+<body>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="brand">
+      <h1>校值</h1><span class="tag" id="stageTag">本科 / 授课型硕士</span>
+      <span class="sub">大学生活性价比测评 · 填写内容仅保存在本机</span>
+    </div>
+    <div class="btns">
+      <button id="btnCompare">对比模式</button>
+      <button id="btnReport" class="primary">导出详细图片报告</button>
+      <button id="btnShare">导出图片</button>
+      <button id="btnCopy">复制摘要</button>
+      <button id="btnReset" class="ghost">重置</button>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="layout">
+
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="note">
+          <b>评分基准</b>：得分 1.00 代表在<b>所在城市</b>，你花的钱换来了该价位应有的大学生活；
+          高于 1.00 为超出当地水平，低于则相反。境外数据按购买力平价折算为人民币，可与国内直接比较。
+          适用于本科生与授课型硕士。
+        </div>
+      </div>
+      <div id="abBar"></div>
+      <div id="form"></div>
+    </div>
+
+    <div class="panel-right">
+      <div class="card">
+        <div class="score-box">
+          <div class="score-num" id="scoreNum">—</div>
+          <div class="score-rating" id="scoreRating"></div>
+          <div class="score-scale"><i id="scoreMark" style="left:0"></i></div>
+          <div class="score-scale-lbl"><span>0</span><span>1.00 = 当地正常</span><span>3.0+</span></div>
+          <div class="score-desc" id="scoreDesc"></div>
+          <div id="cmpBox"></div>
+        </div>
+
+        <div class="radar-wrap" id="radar"></div>
+        <div class="radar-legend" id="radarLegend"></div>
+        <div class="kv-grid" id="kv"></div>
+      </div>
+
+      <div class="card">
+        <div class="section-head" style="cursor:default;border-bottom:1px solid var(--bd-soft)">
+          <div class="ico">!</div>
+          <div><h2>最值得改善的项</h2><div class="desc">只列你真能动的，专业和学校不在其中</div></div>
+        </div>
+        <div class="diag" id="diag"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="foot">
+    <div><b>评分方法</b>：住宿、地段、校园、专业前景四组指标按权重合成质量分，除以你的净支出相对当地同类学生基准花销的比值，再由主观感受修正。实习收入计入抵扣、转正预期计入前景、投入工时计入生活成本。</div>
+    <div><b>跨国比较</b>：12 个国家与地区各自维护独立的生活费与住宿基准，境外金额按购买力平价折算为人民币等值，因此不同国家的得分可以直接横向比较。</div>
+    <div><b>数据处理</b>：全部计算在本机浏览器完成，你填写的内容不会离开这台设备。页面仅加载访问量统计脚本，不采集填写内容。</div>
+    <div><b>使用说明</b>：本测评衡量当前这段大学生活的投入产出比，不预测个人的长期发展。若主观感受各项持续偏低，建议优先联系所在学校的心理咨询中心。</div>
+  </footer>
+</div>
+
+<div id="toast"></div>
+<div id="shareMask">
+  <div id="shareBox">
+    <img id="shareImg" alt="分享图，长按可保存">
+    <div style="text-align:center;font-size:13px;color:var(--dim)">微信长按图片保存</div>
+    <label id="lblHideMoney" style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:var(--dim);cursor:pointer">
+      <input type="checkbox" id="hideMoney" style="width:auto;accent-color:var(--ac)">
+      隐藏具体金额，用星级代替
+    </label>
+    <label style="display:flex;align-items:center;justify-content:center;gap:7px;font-size:13px;color:var(--dim);cursor:pointer">
+      <input type="checkbox" id="withQR" style="width:auto;accent-color:var(--ac)">
+      附上二维码，方便别人扫码来测
+    </label>
+    <div class="btns" style="justify-content:center">
+      <button id="btnDl" class="primary">下载图片</button>
+      <button id="btnCloseShare" class="ghost">关闭</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/analytics.js?v=20"></script>
+<script src="assets/data.js?v=20"></script>
+<script src="assets/model.js?v=20"></script>
+<script src="assets/qrcode.js?v=20"></script>
+<script src="assets/app.js?v=20"></script>
+
+</body>
+</html>
